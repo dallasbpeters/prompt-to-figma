@@ -1,0 +1,120 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "prompt-to-figma",
+  "title": "Prompt to Figma",
+  "version": "0.1.0",
+  "description": "Turn any design brief into a polished HTML prototype and push it directly into Figma via the Figma MCP. Covers discovery → HTML generation → critique → Figma handoff in one end-to-end workflow.",
+  "license": "MIT",
+  "author": {
+    "name": "dallasbpeters",
+    "url": "https://github.com/dallasbpeters"
+  },
+  "plugin": {
+    "repo": "https://github.com/dallasbpeters/prompt-to-figma"
+  },
+  "tags": [
+    "figma",
+    "prototype",
+    "design-to-figma",
+    "prompt-to-figma",
+    "figma-push",
+    "figma-mcp",
+    "web",
+    "mobile",
+    "desktop"
+  ],
+  "compat": {
+    "agentSkills": [
+      {
+        "path": "./SKILL.md"
+      }
+    ]
+  },
+  "od": {
+    "kind": "scenario",
+    "taskKind": "new-generation",
+    "mode": "prototype",
+    "scenario": "operation",
+    "inputs": [
+      {
+        "name": "brief",
+        "label": "Design brief",
+        "type": "string",
+        "placeholder": "e.g. A mobile onboarding flow for a fitness app — 3 screens, friendly tone, dark theme",
+        "required": true
+      },
+      {
+        "name": "platform",
+        "label": "Target platform",
+        "type": "select",
+        "options": [
+          "web",
+          "mobile-ios",
+          "mobile-android",
+          "desktop"
+        ],
+        "default": "web"
+      },
+      {
+        "name": "figmaFileUrl",
+        "label": "Figma file URL (optional)",
+        "type": "text",
+        "placeholder": "https://figma.com/file/… — leave blank to create a new file"
+      }
+    ],
+    "context": {
+      "skills": [
+        {
+          "path": "./SKILL.md"
+        }
+      ],
+      "designSystem": {
+        "primary": true
+      }
+    },
+    "pipeline": {
+      "stages": [
+        {
+          "id": "discovery",
+          "atoms": [
+            "discovery-question-form"
+          ]
+        },
+        {
+          "id": "plan",
+          "atoms": [
+            "todo-write"
+          ]
+        },
+        {
+          "id": "generate",
+          "atoms": [
+            "file-write",
+            "live-artifact"
+          ]
+        },
+        {
+          "id": "review",
+          "atoms": [
+            "critique-theater"
+          ]
+        },
+        {
+          "id": "figma-push",
+          "atoms": [
+            "handoff"
+          ],
+          "config": {
+            "surface": "figma"
+          }
+        }
+      ]
+    },
+    "capabilities": [
+      "prompt:inject",
+      "fs:write"
+    ]
+  },
+  "homepage": "https://github.com/dallasbpeters/prompt-to-figma"
+}
